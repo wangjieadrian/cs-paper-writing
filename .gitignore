@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+_paper_style_demo.*
+.DS_Store
