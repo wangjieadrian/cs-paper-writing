@@ -14,6 +14,11 @@ This skill is split into two layers:
 
 Do not try to apply the drafting logic from memory or from this router. Always load fragments from disk as described below.
 
+**Venue-matched register:** when drafting for a named top venue (or the user asks for
+field-idiomatic prose), run Path 0 in `../polishing/literature-grounding.md` first
+(live-search related authoritative papers → close-read matching sections → Style card),
+then draft under that Style card. Skip only if the user opts out or already supplies exemplars.
+
 ## Routing protocol
 
 Follow these five steps every time the skill is invoked.

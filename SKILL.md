@@ -8,7 +8,10 @@ description: >-
   related work, method, experiments, discussion, conclusion, title) from claims/results/
   notes or Chinese drafts; POLISHING / revising / de-hyping prose to top-venue register
   without inflating claims (verb up-levelling, de-hyperbole, claim/number consistency,
-  Nature writing strategy, LaTeX layout/排版 fixes); FIGURES — publication-grade data
+  Nature writing strategy, LaTeX layout/排版 fixes) — and, by default before polishing,
+  LIVE literature search for recent authoritative related papers, close-reading of matching
+  sections for structure/grammar/rhetoric, then Style-card-conditioned revision;
+  FIGURES — publication-grade data
   visualization (matplotlib/seaborn or R), data profiling, chart selection, pitfall
   interception, Type-42 vector export, colorblind-safe palettes, multi-panel, CJK/Chinese
   journals, visual QA loop; LITERATURE SEARCH & citation verification (PubMed/CrossRef/
@@ -19,7 +22,8 @@ description: >-
   PPT / 组会 / 文献汇报 slides. Use for any request about academic/scientific/paper writing,
   论文写作、论文润色、改写、学术写作、SCI写作、科研绘图、论文配图、图表、可视化、文献检索、
   查文献、引用、参考文献、审稿意见回复、投稿前自审、论文翻译、精读、数据可用性声明、
-  专利、论文做PPT、文献汇报. When the task spans stages, run the stages in order.
+  专利、论文做PPT、文献汇报. For polishing/润色, by default first search and close-read
+  related authoritative papers, then revise. When the task spans stages, run the stages in order.
 ---
 
 # CS Paper Writing — unified skill (router)
@@ -35,7 +39,7 @@ before doing the work — do not act from memory.**
 | The user wants to… | Module | Entry file |
 | :-- | :-- | :-- |
 | Draft / restructure / plan a section or whole manuscript | `writing` | `modules/writing/MODULE.md` (+ `manifest.yaml`) |
-| Polish / revise / de-hype prose; LaTeX layout/排版 fixes | `polishing` | `modules/polishing/MODULE.md` |
+| Polish / revise / de-hype prose (default: live-search related papers → close-read → Style card → polish); LaTeX layout/排版 fixes | `polishing` | `modules/polishing/MODULE.md` (+ `literature-grounding.md`) |
 | Make / revise / audit a data figure, chart, or multi-panel | `figures` | `modules/figures/MODULE.md` |
 | Search literature; verify a citation; convert .nbib/.ris/.bib | `search` | `modules/search/MODULE.md` (+ MCP server) |
 | Add strict Nature/CNS or CS citations to a passage | `citation` | `modules/citation/MODULE.md` |
@@ -55,9 +59,12 @@ before doing the work — do not act from memory.**
    `polishing/nature`, `figures/nature`, `citation`, `search`, `response`, `data`, `patent`,
    `ppt`) use a router + `manifest.yaml` + `static/` + `references/` split — read the manifest,
    load only the fragments the request selects, and pull `references/` on demand.
-3. **Ambiguous?** Ask one concise question (e.g. figures: *Python or R?*; writing/polishing:
-   *which section?*). Do not guess when the choice changes the output.
-4. Keep the cross-cutting stance below.
+3. **Polishing / drafting for venue register:** before rewriting prose, run Path 0 in
+   `modules/polishing/literature-grounding.md` (live search → close-read exemplars → Style
+   card). Do not polish from memory alone. Skip only if the user opts out or supplies exemplars.
+4. **Ambiguous?** Ask one concise question (e.g. figures: *Python or R?*; writing/polishing:
+   *which section / target venue?*). Do not guess when the choice changes the output.
+5. Keep the cross-cutting stance below.
 
 ## Cross-cutting stance (applies to every module)
 
@@ -69,6 +76,9 @@ before doing the work — do not act from memory.**
   colorblind-safe, error semantics disclosed (see `figures`).
 - **Ground in sources, don't fabricate.** For citations/search/reader/reviewer/response,
   use the module's real source basis and MCP tools; flag missing evidence rather than inventing it.
+- **Ground polish in live literature.** Retrieve and close-read recent authoritative related
+  papers before polishing; condition structure/grammar on a Style card; never invent exemplars
+  or paste their prose (see `modules/polishing/literature-grounding.md`).
 - **Respect the user's language.** Chinese in, Chinese-aware handling out (CJK fonts,
   zh-to-en drafting, 中英对照, etc.).
 
@@ -85,6 +95,7 @@ cs-paper-writing/
     │   ├── cs/  scipilot/  nature/
     ├── polishing/               # MERGED: cs-paper-polishing + nature-polishing
     │   ├── MODULE.md
+    │   ├── literature-grounding.md  # live search → close-read → Style card → polish
     │   ├── cs/  nature/
     ├── writing/   citation/   search/   response/
     ├── reviewer/  reader/     data/     patent/    ppt/

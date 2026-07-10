@@ -13,7 +13,7 @@ skills for drafting, polishing, figures, citations, review, etc.
 | Stage | Module | Capability |
 | :-- | :-- | :-- |
 | **Draft** | `writing` | Draft/restructure abstract, intro, related work, method, experiments, discussion, conclusion, title — from claims/results/notes or a Chinese draft. |
-| **Polish** | `polishing` | Sharpen prose to top-venue register without inflating claims (verb up-levelling, de-hyperbole, claim/number triple-anchoring, Nature writing strategy, LaTeX layout/排版 fixes). |
+| **Polish** | `polishing` | Sharpen prose to top-venue register without inflating claims (verb up-levelling, de-hyperbole, claim/number triple-anchoring, Nature writing strategy, LaTeX layout/排版). **Default Path 0:** live-search recent authoritative related papers → close-read matching sections (structure/grammar/rhetoric) → Style card → then polish (`literature-grounding.md`). |
 | **Figures** | `figures` | Publication-grade data viz (matplotlib/seaborn or R): data profiling, evidence-driven chart selection, pitfall interception, Type-42 vector export, colorblind-safe palettes, multi-panel, CJK/Chinese journals, visual-QA loop. |
 | **Search** | `search` | Multi-source literature search + citation verification (PubMed/CrossRef/arXiv/Scopus via MCP) and `.nbib/.ris/.bib`/EndNote conversion. |
 | **Cite** | `citation` | Add strict Nature/CNS or CS references to a passage. |
@@ -43,7 +43,7 @@ cs-paper-writing/
     │   │                        #   check_figure, layout_tools, visual_qa
     │   ├── cs/ · scipilot/ · nature/
     ├── polishing/               # cs-paper-polishing + nature-polishing
-    │   ├── MODULE.md · cs/ · nature/
+    │   ├── MODULE.md · literature-grounding.md · cs/ · nature/
     ├── writing/  citation/  search/  response/
     ├── reviewer/ reader/    data/    patent/   ppt/
 ```
